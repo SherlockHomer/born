@@ -1,0 +1,29 @@
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__controls {
+  box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07);
+}
+
+.react-flow__controls-button {
+  background-color: #fdf9f3;
+  border-color: #f5e8d3;
+  color: #9d7650;
+}
+
+.react-flow__controls-button:hover {
+  background-color: #faf3e6;
+}
+
+.react-flow__minimap {
+  box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07);
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+.react-flow__attribution {
+  display: none;
+}

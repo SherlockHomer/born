@@ -1,101 +1,115 @@
-import Image from "next/image";
+'use client';
+
+import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
+
+const MindMap = dynamic(() => import('@/components/mindmap/MindMap'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[600px] bg-cream-100 rounded-3xl animate-pulse flex items-center justify-center">
+      <span className="text-4xl animate-float">👶</span>
+    </div>
+  ),
+});
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="container-main py-12">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-12"
+      >
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+          欢迎来到
+          <span className="text-pink-500"> 新手爸妈指南</span>
+          <span className="ml-2">👶</span>
+        </h1>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          从怀孕到育儿，我们陪你一起走过每一个温馨时刻。
+          点击下方脑图探索更多内容！
+        </p>
+      </motion.div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+      >
+        <MindMap />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.4 }}
+        className="mt-12 text-center"
+      >
+        <p className="text-gray-500 text-sm">
+          💡 提示：可以拖拽和缩放脑图，点击节点查看详细内容
+        </p>
+      </motion.div>
+
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.6 }}
+        className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8"
+      >
+        <FeatureCard
+          icon="🤰"
+          title="怀孕阶段"
+          description="孕早期、孕中期、孕晚期的全方位指导"
+          href="/pregnancy"
+          color="bg-pink-100"
+        />
+        <FeatureCard
+          icon="🌸"
+          title="产后月子"
+          description="产后恢复、月子饮食、心理调适"
+          href="/postpartum"
+          color="bg-lavender-100"
+        />
+        <FeatureCard
+          icon="👶"
+          title="育儿指南"
+          description="新生儿护理、婴儿期、幼儿期成长"
+          href="/baby"
+          color="bg-mint-100"
+        />
+      </motion.section>
     </div>
+  );
+}
+
+function FeatureCard({
+  icon,
+  title,
+  description,
+  href,
+  color,
+}: {
+  icon: string;
+  title: string;
+  description: string;
+  href: string;
+  color: string;
+}) {
+  return (
+    <motion.a
+      href={href}
+      whileHover={{ y: -5 }}
+      className={`
+        block p-8 rounded-3xl ${color}
+        border-2 border-transparent hover:border-pink-200
+        shadow-soft hover:shadow-soft-lg
+        transition-all duration-300
+      `}
+    >
+      <span className="text-5xl block mb-4">{icon}</span>
+      <h3 className="text-xl font-semibold text-gray-800 mb-2">{title}</h3>
+      <p className="text-gray-600">{description}</p>
+    </motion.a>
   );
 }
