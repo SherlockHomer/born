@@ -6,6 +6,7 @@ import { Tag } from '@/components/ui';
 import { getContentBySlug, getContentByCategory, getAllSlugs } from '@/lib/content';
 import { categoryLabels } from '@/lib/types';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -75,7 +76,11 @@ export default async function PostpartumArticlePage({ params }: PageProps) {
         </header>
 
         <div className="prose prose-lavender max-w-none">
-          <MDXRemote source={content.content} components={mdxComponents} />
+          <MDXRemote
+            source={content.content}
+            components={mdxComponents}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          />
         </div>
 
         <RelatedTopics items={relatedContent} currentSlug={slug} />

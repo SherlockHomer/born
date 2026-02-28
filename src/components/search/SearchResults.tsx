@@ -3,12 +3,49 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { SearchResult, categoryLabels, categoryColors } from '@/lib/types';
-import SearchHighlight from './SearchHighlight';
 import { Tag } from '../ui';
 
 interface SearchResultsProps {
   results: SearchResult[];
   query: string;
+}
+
+// Helper function to highlight exact query matches in text
+function highlightExactMatches(text: string, query: string): React.ReactNode {
+  if (!query.trim()) return text;
+
+  const lowerText = text.toLowerCase();
+  const lowerQuery = query.toLowerCase().trim();
+  const indices: Array<[number, number]> = [];
+
+  let pos = 0;
+  while ((pos = lowerText.indexOf(lowerQuery, pos)) !== -1) {
+    indices.push([pos, pos + lowerQuery.length - 1]);
+    pos += lowerQuery.length;
+  }
+
+  if (indices.length === 0) return text;
+
+  const result: React.ReactNode[] = [];
+  let lastIndex = 0;
+
+  for (const [start, end] of indices) {
+    if (start > lastIndex) {
+      result.push(<span key={`t-${lastIndex}`}>{text.slice(lastIndex, start)}</span>);
+    }
+    result.push(
+      <mark key={`h-${start}`} className="bg-pink-200 text-pink-800 rounded px-0.5">
+        {text.slice(start, end + 1)}
+      </mark>
+    );
+    lastIndex = end + 1;
+  }
+
+  if (lastIndex < text.length) {
+    result.push(<span key={`t-${lastIndex}`}>{text.slice(lastIndex)}</span>);
+  }
+
+  return <>{result}</>;
 }
 
 export default function SearchResults({ results, query }: SearchResultsProps) {
@@ -29,12 +66,8 @@ export default function SearchResults({ results, query }: SearchResultsProps) {
   return (
     <div className="space-y-4">
       {results.map((result, index) => {
-        const { item, matches } = result;
+        const { item } = result;
         const colors = categoryColors[item.category];
-        const titleMatch = matches?.find((m) => m.key === 'title');
-        const contentMatch = matches?.find(
-          (m) => m.key === 'content' || m.key === 'excerpt'
-        );
 
         return (
           <motion.div
@@ -65,24 +98,10 @@ export default function SearchResults({ results, query }: SearchResultsProps) {
                     </span>
                   </div>
                   <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                    {titleMatch ? (
-                      <SearchHighlight
-                        text={item.title}
-                        indices={titleMatch.indices}
-                      />
-                    ) : (
-                      item.title
-                    )}
+                    {highlightExactMatches(item.title, query)}
                   </h3>
                   <p className="text-gray-600 text-sm line-clamp-2">
-                    {contentMatch ? (
-                      <SearchHighlight
-                        text={item.excerpt || ''}
-                        indices={contentMatch.indices}
-                      />
-                    ) : (
-                      item.excerpt
-                    )}
+                    {highlightExactMatches(item.excerpt || '', query)}
                   </p>
                   {item.tags.length > 0 && (
                     <div className="flex flex-wrap gap-2 mt-3">

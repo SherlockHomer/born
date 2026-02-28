@@ -64,17 +64,28 @@ export const mdxComponents: MDXComponents = {
   ),
   em: ({ children }) => <em className="italic text-gray-700">{children}</em>,
   table: ({ children }) => (
-    <div className="overflow-x-auto my-4">
-      <table className="min-w-full border-collapse">{children}</table>
+    <div className="overflow-x-auto my-6">
+      <table className="min-w-full border-collapse rounded-xl overflow-hidden">
+        {children}
+      </table>
     </div>
   ),
+  thead: ({ children }) => (
+    <thead className="bg-pink-50">{children}</thead>
+  ),
+  tbody: ({ children }) => (
+    <tbody className="bg-white">{children}</tbody>
+  ),
+  tr: ({ children }) => (
+    <tr className="border-b border-cream-200 last:border-b-0">{children}</tr>
+  ),
   th: ({ children }) => (
-    <th className="border border-cream-200 bg-cream-100 px-4 py-2 text-left font-semibold text-gray-700">
+    <th className="border border-cream-200 bg-pink-50 px-4 py-3 text-left font-semibold text-gray-700">
       {children}
     </th>
   ),
   td: ({ children }) => (
-    <td className="border border-cream-200 px-4 py-2 text-gray-600">
+    <td className="border border-cream-200 px-4 py-3 text-gray-600">
       {children}
     </td>
   ),

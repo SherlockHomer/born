@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
+import CoreInsights from '@/components/home/CoreInsights';
 
 const MindMap = dynamic(() => import('@/components/mindmap/MindMap'), {
   ssr: false,
@@ -32,10 +33,12 @@ export default function Home() {
         </p>
       </motion.div>
 
+      <CoreInsights />
+
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
+        transition={{ duration: 0.5, delay: 0.4 }}
       >
         <MindMap />
       </motion.div>
@@ -43,7 +46,7 @@ export default function Home() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
+        transition={{ duration: 0.5, delay: 0.6 }}
         className="mt-12 text-center"
       >
         <p className="text-gray-500 text-sm">
@@ -54,7 +57,7 @@ export default function Home() {
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
+        transition={{ duration: 0.5, delay: 0.8 }}
         className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8"
       >
         <FeatureCard
