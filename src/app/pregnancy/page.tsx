@@ -1,6 +1,7 @@
+import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { Breadcrumb } from '@/components/layout';
-import { ContentGrid } from '@/components/content';
+import { CategoryPageContent } from '@/components/content';
 import { getContentByCategory } from '@/lib/content';
 import { subcategoryLabels } from '@/lib/types';
 
@@ -9,14 +10,21 @@ export const metadata: Metadata = {
   description: '怀孕期间的全方位指导：孕早期、孕中期、孕晚期的注意事项和经验分享。',
 };
 
+const subcategories = [
+  { key: 'early', label: subcategoryLabels.early, icon: '🌱', description: '怀孕初期（1-12周）' },
+  { key: 'middle', label: subcategoryLabels.middle, icon: '🌿', description: '怀孕中期（13-28周）' },
+  { key: 'late', label: subcategoryLabels.late, icon: '🌳', description: '怀孕后期（29-40周）' },
+];
+
+const colorScheme = {
+  bg: 'bg-pink-50',
+  bgActive: 'bg-pink-100',
+  border: 'border-pink-100',
+  borderActive: 'border-pink-400',
+};
+
 export default function PregnancyPage() {
   const content = getContentByCategory('pregnancy');
-
-  const subcategories = [
-    { key: 'early', label: subcategoryLabels.early, icon: '🌱', description: '怀孕初期（1-12周）' },
-    { key: 'middle', label: subcategoryLabels.middle, icon: '🌿', description: '怀孕中期（13-28周）' },
-    { key: 'late', label: subcategoryLabels.late, icon: '🌳', description: '怀孕后期（29-40周）' },
-  ];
 
   return (
     <div className="container-main py-12">
@@ -31,24 +39,14 @@ export default function PregnancyPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        {subcategories.map((sub) => (
-          <div
-            key={sub.key}
-            className="p-6 rounded-2xl bg-pink-50 border-2 border-pink-100 hover:border-pink-200 transition-colors"
-          >
-            <span className="text-4xl block mb-3">{sub.icon}</span>
-            <h3 className="text-lg font-semibold text-gray-800 mb-1">{sub.label}</h3>
-            <p className="text-sm text-gray-600">{sub.description}</p>
-          </div>
-        ))}
-      </div>
-
-      <h2 className="text-2xl font-semibold text-gray-800 mb-6">
-        相关文章 📚
-      </h2>
-
-      <ContentGrid items={content} />
+      <Suspense fallback={<div className="animate-pulse h-64 bg-cream-100 rounded-2xl" />}>
+        <CategoryPageContent
+          category="pregnancy"
+          subcategories={subcategories}
+          content={content}
+          colorScheme={colorScheme}
+        />
+      </Suspense>
     </div>
   );
 }
